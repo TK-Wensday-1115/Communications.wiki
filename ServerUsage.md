@@ -1,4 +1,4 @@
-# Użycie
+# Użycie - serwer
 
 Głównym zadaniem komponentu komunikacji jest umożliwienie przekazywania danych pobranych z sensorów.
 

@@ -1,4 +1,5 @@
-# Communications
+# Komponent komunikacyjny
 
-* [Użycie](Usage)
+* [Użycie - serwer](ServerUsage)
+* [Użycie - klient](ClientUsage)
 * [Wnętrzności](Internals)
