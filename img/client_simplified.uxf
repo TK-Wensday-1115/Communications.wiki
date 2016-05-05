@@ -13,7 +13,6 @@
 --
 +CommunicationsClient(String host, int port, String sensorName)
 +sendUpdate(String value, String color): void
-+stop(): void
 </panel_attributes>
     <additional_attributes/>
   </element>
