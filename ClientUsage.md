@@ -1,27 +1,17 @@
 # Użycie - klient
 
-Serwer komunikacji udostępnia zasób REST, który umożliwia zgłaszanie aktualizacji odczytów. Oczekiwane jest zwyczajne zapytanie HTTP POST pod adres:
-
-    http://{serverAddress}:{port}/sensor/{sensorName}
-
-W treści zapytania powinien znaleźć się obiekt JSON z trzema polami:
-
-- `timestamp` - standardowy uniksowy timestamp, czyli ilość sekund, która upłynęła od 1 stycznia 1970. [Skąd to wziąć?](http://stackoverflow.com/a/24703573/1937994)
-- `value` - string z dowolną wartością, bez żadnej walidacji.
-- `color` - string z dowolną wartością, bez żadnej walidacji.
-
-Przykładowa treść surowego zapytania:
+Najprostszym sposobem wysłania aktualizacji z czujnika jest użycie klasy `CommunicationsClient`:
 
 ```
-POST http://localhost:8080/sensor/test HTTP/1.1
-Host: localhost:8080
-Accept: application/json
-Content-Type: application/json
-Content-Length: 73
+String hostName = "localhost";
+int port = 8080;
+String sensorName = "demoSensor";
 
-{
-  "timestamp": 1461145106,
-  "value": "str",
-  "color": "#00ddff"
-}
+CommunicationsClient client = new CommunicationsClient(hostName, port, sensorName);
+client.sendUpdate("36.6", "#00ff00");
+client.stop();
 ```
+
+Klient może być ponownie wykorzystywany i zatrzymany metodą `stop()` dopiero na końcu pracy programu.
+
+![Uproszczony diagarm klas klienta](img/client_simplified.png)

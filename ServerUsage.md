@@ -54,4 +54,4 @@ Treścią żądania jest obiekt JSON z trzema polami:
 
 Na skutek tego żądania wszystkie zarejestrowane callbacki zostaną wywołane z obiektem klasy `SensorReading`, który zawiera wartości pól przesłanego JSON-a w bardziej przystępnych formatach i wzbogacone o nazwę sensora.
 
-![Uproszczony diagarm klas](https://github.com/TK-Wensday-1115/Communications/blob/master/misc/diagram_simplified.png)
+![Uproszczony diagarm klas serwera](img/server_simplified.png)

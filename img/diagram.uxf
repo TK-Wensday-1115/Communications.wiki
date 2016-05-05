@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<diagram program="umlet" version="14.2">
+  <zoom_level>10</zoom_level>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>370</x>
+      <y>370</y>
+      <w>260</w>
+      <h>180</h>
+    </coordinates>
+    <panel_attributes>ReadingUpdate
+--
+-timestamp: long
+-value: String
+-color: String
+--
++getTimestamp(): long
++setTimestamp(long timestamp): void
++getValue(): String
++setValue(String value): void
++getColor(): String
++setColor(String color): void
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>680</x>
+      <y>580</y>
+      <w>300</w>
+      <h>200</h>
+    </coordinates>
+    <panel_attributes>SensorReading
+--
+-sensorName: String
+-timestamp: Instant
+-value: String
+-color: String
+--
+~SensorReading(String sensorName,
+  Instant timestamp, String value, String color)
++getSensorName(): String
++getTimestamp(): Instant
++getValue(): String
++getColor(): String
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>700</x>
+      <y>370</y>
+      <w>260</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;interface&gt;&gt;
+SensorReadingCallback
+--
+--
++receive(SensorReading reading): void
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>380</x>
+      <y>680</y>
+      <w>240</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>RestResource
+--
+--
++@POST update(
+  @PathParam("name") String name,
+  ReadingUpdate update): void
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>820</x>
+      <y>430</y>
+      <w>30</w>
+      <h>170</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;.</panel_attributes>
+    <additional_attributes>10.0;150.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>490</x>
+      <y>540</y>
+      <w>30</w>
+      <h>160</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;.</panel_attributes>
+    <additional_attributes>10.0;140.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>500</x>
+      <y>80</y>
+      <w>310</w>
+      <h>190</h>
+    </coordinates>
+    <panel_attributes>CommunicationsServer
+--
+_-server: HttpServer_
+_-uri: URI_
+_-callbacks: Collection&lt;SensorReadingCallback&gt;_
+--
+_+start(port: int): void_
+_+getUri(): URI_
+_~broadcastUpdate(sensorName: String,_
+_  update: ReadingUpdate): void_
+_+registerCallback(callback:_
+_  SensorReadingCallback): void_</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>770</x>
+      <y>260</y>
+      <w>30</w>
+      <h>130</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;110.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>740</x>
+      <y>260</y>
+      <w>30</w>
+      <h>130</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;.</panel_attributes>
+    <additional_attributes>10.0;110.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>550</x>
+      <y>260</y>
+      <w>30</w>
+      <h>130</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;.</panel_attributes>
+    <additional_attributes>10.0;110.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1070</x>
+      <y>80</y>
+      <w>200</w>
+      <h>180</h>
+    </coordinates>
+    <panel_attributes>CommunicationsClient
+--
+-url: String
+--
++CommunicationsClient(
+  String host, int port,
+  String sensorName)
++sendUpdate(String value,
+  String color): void
+-notSuccessful(HttpResponse
+  response): boolean
++stop(): void
+
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1030</x>
+      <y>350</y>
+      <w>280</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>ClientException
+--
+-response: HttpResponse
+--
++ClientException(HttpResponse response)
++toString(): String
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1160</x>
+      <y>250</y>
+      <w>30</w>
+      <h>120</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;.</panel_attributes>
+    <additional_attributes>10.0;100.0;10.0;10.0</additional_attributes>
+  </element>
+</diagram>
